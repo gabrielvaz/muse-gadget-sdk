@@ -26,6 +26,10 @@ Anarlog do MacBook (anarlog meetings import), quando ele estiver ligado
 
 ## Instalar
 
+De uma vez, com o Watcher na USB (de `esp32/`): `apps/gravador/gravar_no_watcher.sh`. Ele faz os passos abaixo, inclusive o Lore e as falas dele (`--sem-falas` pula as falas), e só para uma vez, para você ligar o Run apps no Watcher.
+
+Passo a passo:
+
 1. Firmware (de `esp32/`): `MUSE_APPS=1 tools/muse/board.sh flash watcher`
 2. No Watcher: **Settings > Run apps** ligado.
 3. App: `python3 tools/muse/app.py --install-file apps/gravador/gravador.wasm`
