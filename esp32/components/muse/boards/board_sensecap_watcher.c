@@ -266,6 +266,15 @@ static esp_err_t exp_set(uint16_t mask, bool on)
     return err;
 }
 
+/* The microSD's supply (expander output 8, Seeed's BSP_PWR_SDCARD): switched
+ * by muse_sd.c, on while the card is mounted. */
+#define EXP_PWR_SD BIT(8)
+
+static esp_err_t sd_power(bool on)
+{
+    return exp_set(EXP_PWR_SD, on);
+}
+
 #if CONFIG_MUSE_WATCHER_CAMERA
 static esp_err_t camera_power(bool on)
 {
@@ -2037,6 +2046,16 @@ static const muse_board_t s_board = {
      * charge (3.6 V). */
     .early_power = early_power,
     .early_power_off = early_power_off,
+    /* The microSD shares the Himax's SPI bus (Seeed's BSP: CS on GPIO46);
+     * the bus is sized for the camera's 4 KB reads too, whichever opens it first. */
+    .sd_spi = true,
+    .sd_host = CAM_HOST,
+    .sd_sclk = CAM_SCLK,
+    .sd_mosi = CAM_MOSI,
+    .sd_miso = CAM_MISO,
+    .sd_cs = GPIO_NUM_46,
+    .sd_max_transfer = 4096,
+    .sd_power = sd_power,
 };
 
 /* Home Link's app_main starts Muse with this board (main/main.c). */

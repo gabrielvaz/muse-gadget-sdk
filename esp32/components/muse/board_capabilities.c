@@ -26,6 +26,9 @@
 #if CONFIG_MUSE_WASM_APPS
 #include "muse_clips.h"
 #endif
+#if CONFIG_MUSE_RECORDER
+#include "muse_recorder.h"
+#endif
 
 /* The well-known battery, exactly as components/muse_apps/sdk/api/api.json has it. */
 static const capability_field_t s_battery_fields[] = {
@@ -175,6 +178,11 @@ void board_capabilities_init(void)
 #if CONFIG_MUSE_WASM_APPS
     if (muse_board && muse_board->audio_init) {
         muse_clips_register();   /* sound clips from the gadget's own files */
+    }
+#endif
+#if CONFIG_MUSE_RECORDER
+    if (muse_board && muse_board->audio_init) {
+        muse_recorder_register();   /* the meeting recorder, where the board has a microSD */
     }
 #endif
 }

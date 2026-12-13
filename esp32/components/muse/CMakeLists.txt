@@ -359,6 +359,9 @@ if(CONFIG_MUSE_ENABLED)
         if(CONFIG_MUSE_WASM_APPS)
             list(APPEND srcs "muse_clips.c")   # sound clips from the gadget's own files, for apps
         endif()
+        if(CONFIG_MUSE_RECORDER)
+            list(APPEND srcs "muse_sd.c" "muse_recorder.c")   # the meeting recorder on the microSD, for apps
+        endif()
     endif()
     if(CONFIG_MUSE_APP_VIEW)
         list(APPEND srcs "muse_app_view.c")   # the screen an app draws on (components/muse_apps)

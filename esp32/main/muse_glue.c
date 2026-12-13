@@ -56,6 +56,9 @@
 #include "muse_clock.h"
 #include "token_fp.h"
 #if CONFIG_MUSE_WASM_APPS
+#if CONFIG_MUSE_RECORDER
+#include "muse_recorder.h"
+#endif
 #include "muse_apps.h"
 #endif
 #if CONFIG_CAPABILITIES_REGISTRY
@@ -954,6 +957,9 @@ static bool console_line(const char *line) {
     if (glue_console_command(line)) return true;
 #if CONFIG_MUSE_AVATAR_SYNC
     if (avatar_sync_console(line)) return true;
+#endif
+#if CONFIG_MUSE_RECORDER
+    if (muse_recorder_console(line)) return true;
 #endif
 #if CONFIG_MUSE_WASM_APPS
     if (muse_apps_console(line)) return true;

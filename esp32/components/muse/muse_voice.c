@@ -33,6 +33,9 @@
 #include "mg_loud1s.h"   /* the loudest 1 s window in the "recorded" line (header-only) */
 #include "muse_adpcm.h"
 #include "muse_audio.h"
+#if CONFIG_MUSE_RECORDER
+#include "muse_recorder.h"
+#endif
 #if CONFIG_MUSE_WASM_APPS
 #include "muse_clips.h"
 #endif
@@ -2571,6 +2574,7 @@ static bool clips_abort(void)
 #define clips_play() ((void)0)
 #endif
 
+
 /*
  * The voice loop's own use of the speaker and mic (a turn, a chirp, a bench
  * test) ends a musegadgets client's playback and holds new playback off
@@ -2624,6 +2628,35 @@ static void claim_turn(void)
 #endif
 
 /* While a toggled note records, the buttons treat talk as held: no menu or sleep (#297). */
+#if CONFIG_MUSE_RECORDER
+#define rec_capturing() muse_recorder_capturing()
+/* The meeting recorder (muse_recorder.h) has the mic: every chunk goes to the
+ * card, none to the wake word, and presses are let go unanswered (the
+ * recorder's own app stops it). Returns when it pauses or stops. */
+static void rec_capture(void)
+{
+    claim_audio(true);
+    muse_mic_ring_set(true);
+    ESP_LOGI(TAG, "recording: the mic is the recorder's");
+    while (muse_recorder_capturing()) {
+        if (muse_audio_read(s_chunk, MUSE_AUDIO_CHUNK) == ESP_OK) {
+            muse_recorder_feed(s_chunk, MUSE_AUDIO_CHUNK);
+        } else {
+            vTaskDelay(pdMS_TO_TICKS(20));
+        }
+        muse_input_event_t ev;
+        while (xQueueReceive(s_queue, &ev, 0) == pdTRUE) {
+            muse_input_clear_call_pending(ev.mark);
+        }
+    }
+    muse_mic_ring_set(false);
+    ESP_LOGI(TAG, "recording paused or stopped");
+}
+#else
+#define rec_capturing() false
+#define rec_capture() ((void)0)
+#endif
+
 static void note_toggled(bool on)
 {
 #if NOTE_TOGGLE
@@ -2669,7 +2702,7 @@ static void voice_task(void *arg)
              * reads false while resting, and briefly after a reply until the
              * wake task applies playback off. */
             bool rest = asleep && battery && !s_chirp && !s_mp3test && !s_loopback && !client_playing() &&
-                        !muse_wakeword_enabled() && !clips_pending();
+                        !muse_wakeword_enabled() && !clips_pending() && !rec_capturing();
 #if HOLD_NOTES
             /* A press goes first: send_held() leaves it queued and returns
              * without backing off, so retrying before it's read would spin. */
@@ -2722,6 +2755,11 @@ static void voice_task(void *arg)
                 free(pcm);
                 muse_wakeword_set_playback(false);
                 pre_reset();
+            }
+            if (rec_capturing()) {
+                rec_capture();
+                pre_reset();
+                continue;
             }
             if (clips_pending()) {
                 claim_audio(true);

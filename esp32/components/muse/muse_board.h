@@ -317,6 +317,15 @@ typedef struct {
      * overflow cropped evenly (muse_video_fit's fill), rather than two times
      * upscaled and centered with black around it. */
     bool video_fill;
+    /* A microSD card on SPI (muse_sd.h): sd_spi true where the board has the
+     * slot, on host sd_host with these pins (sd_max_transfer: the bus's
+     * largest transfer, when another device on it needs more than the card's
+     * 4000 bytes). sd_power switches the card's supply; NULL: always powered. */
+    bool sd_spi;
+    int sd_host;
+    int sd_sclk, sd_mosi, sd_miso, sd_cs;
+    int sd_max_transfer;
+    esp_err_t (*sd_power)(bool on);
 } muse_board_t;
 
 /* The running board, set by muse_app_run(). */

@@ -477,6 +477,20 @@ menu "Muse"
             Optional camera support is not required and unsupported matrix
             features are explicitly skipped. Never enable in a release profile.
 
+    config MUSE_RECORDER
+        bool "Meeting recorder on the microSD (the recorder device, for apps)"
+        depends on MUSE_WASM_APPS && CAPABILITIES_REGISTRY && SPIRAM
+        default y if MUSE_BOARD_SENSECAP_WATCHER
+        default n
+        help
+            Adds the "recorder" device (muse_recorder.h): an app starts, pauses
+            and stops a recording of the room, kept whole on the board's microSD
+            as IMA ADPCM WAV (about 29 MB an hour), and sent to a computer over
+            Wi-Fi (/files/gravador.cfg), read off the card, or pulled over USB
+            (the console's rec.* lines). While it records, the mic is the
+            recorder's: no wake word and no talk. Only on boards with a microSD
+            (muse_board_t.sd_spi).
+
     config MUSE_WATCHER_CAMERA
         bool "SenseCAP Watcher camera capture and live preview"
         depends on MUSE_BOARD_SENSECAP_WATCHER && SPIRAM
