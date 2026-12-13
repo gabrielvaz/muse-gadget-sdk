@@ -33,6 +33,9 @@
 #include "mg_loud1s.h"   /* the loudest 1 s window in the "recorded" line (header-only) */
 #include "muse_adpcm.h"
 #include "muse_audio.h"
+#if CONFIG_MUSE_WASM_APPS
+#include "muse_clips.h"
+#endif
 #include "muse_mic_ring.h"
 #include "muse_board.h"
 #include "muse_chat.h"
@@ -2555,6 +2558,19 @@ static void mg_turn(mg_route_t route, bool from_client, bool barge_in, bool wake
 }
 #endif
 
+#if CONFIG_MUSE_WASM_APPS
+/* An app's sound clips (muse_clips.h): any input waiting (a press) cuts them. */
+static bool clips_abort(void)
+{
+    return uxQueueMessagesWaiting(s_queue) > 0;
+}
+#define clips_pending() muse_clips_pending()
+#define clips_play() muse_clips_play(clips_abort)
+#else
+#define clips_pending() false
+#define clips_play() ((void)0)
+#endif
+
 /*
  * The voice loop's own use of the speaker and mic (a turn, a chirp, a bench
  * test) ends a musegadgets client's playback and holds new playback off
@@ -2653,7 +2669,7 @@ static void voice_task(void *arg)
              * reads false while resting, and briefly after a reply until the
              * wake task applies playback off. */
             bool rest = asleep && battery && !s_chirp && !s_mp3test && !s_loopback && !client_playing() &&
-                        !muse_wakeword_enabled();
+                        !muse_wakeword_enabled() && !clips_pending();
 #if HOLD_NOTES
             /* A press goes first: send_held() leaves it queued and returns
              * without backing off, so retrying before it's read would spin. */
@@ -2704,6 +2720,13 @@ static void voice_task(void *arg)
                     muse_audio_write(pcm + i, n - i < MUSE_AUDIO_CHUNK ? n - i : MUSE_AUDIO_CHUNK);
                 }
                 free(pcm);
+                muse_wakeword_set_playback(false);
+                pre_reset();
+            }
+            if (clips_pending()) {
+                claim_audio(true);
+                muse_wakeword_set_playback(true);
+                clips_play();
                 muse_wakeword_set_playback(false);
                 pre_reset();
             }

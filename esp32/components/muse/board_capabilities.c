@@ -23,6 +23,9 @@
 #include "muse_board.h"
 #include "capabilities_registry.h"
 #include "muse_state.h"
+#if CONFIG_MUSE_WASM_APPS
+#include "muse_clips.h"
+#endif
 
 /* The well-known battery, exactly as components/muse_apps/sdk/api/api.json has it. */
 static const capability_field_t s_battery_fields[] = {
@@ -169,4 +172,9 @@ void board_capabilities_init(void)
     if (muse_board && muse_board->read_power) {
         capabilities_registry_register(&s_battery);
     }
+#if CONFIG_MUSE_WASM_APPS
+    if (muse_board && muse_board->audio_init) {
+        muse_clips_register();   /* sound clips from the gadget's own files */
+    }
+#endif
 }

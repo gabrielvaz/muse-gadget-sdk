@@ -1,0 +1,45 @@
+# Falas de vitória (quem chega a 20). tipo<TAB>texto. Tipos: zero, lavada, virada, acirrado, normal; "todos" vale para qualquer vitória.
+# Gere de novo o voices.bin com: python3 gen_voices.py (OPENAI_API_KEY e ffmpeg; TTS=edge usa o Edge TTS).
+# "[sirene]" no fim de uma fala: uma sirene de polícia depois dela (gen_voices.py a sintetiza).
+zero	Vinte a zero! Que porrada da porra foi essa, hein? Vixe, ficou tonto!
+zero	Vinte a zero, meu irmão! Isso não foi partida, foi atropelamento!
+zero	Zero! Nem um pontinho de lore! Alguém chama a ambulância, que o adversário desmaiou!
+zero	Pneu! Vinte a nada! Vai pra casa e pensa no que você fez com esse deck.
+zero	Zerado! O outro jogou de enfeite, só pra fazer volume na mesa!
+lavada	Vixe Maria, que porrada, hein, velho! Vai dormir cedo hoje!
+lavada	É melhor ir embora pra casa, viu? Esse aí não teve nem chance.
+lavada	Que surra! O outro só assistiu de camarote!
+lavada	Passou o trator! Pode recolher as cartas e o que sobrou do orgulho.
+lavada	Foi um massacre, hein! Nem deu tempo de embaralhar direito.
+virada	Que virada, hein, papai! Rapaz, parabéns, mandou bem!
+virada	Tava perdido e virou! Isso é que é coração de campeão!
+virada	Ninguém acreditava, e olha só! Virada histórica nessa mesa!
+virada	Ô loco, meu! Quem tava ganhando agora tá chorando no cantinho!
+acirrado	Que jogo acirrado! Foi no detalhe, mas foi!
+acirrado	Ufa! Ganhou no sufoco, o coração saiu pela boca!
+acirrado	Jogo de gente grande! Por um fio, mas vitória é vitória!
+acirrado	Que disputa, hein! Dava pra cortar a tensão com uma faca.
+acirrado	Foi na unha! Os dois mereciam, mas só um levou.
+normal	Vinte de lore! Vitória limpa, sem drama!
+normal	Fim de jogo! Mandou bem, controlou a partida do começo ao fim.
+normal	E acabou! Jogou bonito, campeão!
+normal	Vinte de lore! Pode comemorar, essa foi sua!
+normal	Venceu com autoridade! E a próxima já vale revanche.
+todos	Bora, Bahia! Minha pooorraaaa!
+todos	Vaaai tomaaar no cuuu! Acabou, porra!
+lavada	Eita, alguém se lascou muito nessa partida, hein?
+acirrado	Porra, que sufoco do caralho! Quase me borro aqui!
+todos	Se fodeu! Pode guardar as cartas e ir pra casa, otário!
+lavada	Você não tem pena do oponente, hein? Deu uma surra...
+lavada	Essa surra foi tão grande que acho que vamos ter que chamar a polícia! [sirene]
+zero	Eu sou inevitável.
+zero	Ao infinito e além!
+lavada	Agora o reino é meu!
+lavada	Sem capa!
+virada	Continue a nadar!
+virada	Lembre-se de quem você é.
+acirrado	Que a Força esteja com você.
+acirrado	Hakuna matata, é lindo dizer, hakuna matata, você vai entender!
+todos	Seu desejo é uma ordem!
+todos	Ohana quer dizer família.
+todos	Qualquer um pode cozinhar.
